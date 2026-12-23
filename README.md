@@ -90,31 +90,14 @@ edges to unknown nodes, feature dimensions and config errors. Then
 
 ## Worked example
 
-[`examples/cafa5/`](../examples/cafa5) loads a protein–GO-term graph into Neo4j
-and writes the matching export schema. Its test runs without a database:
+[`examples/cafa5/`](examples/cafa5) loads the CAFA5 protein-function data --
+a protein–GO-term graph -- into Neo4j and writes the matching export schema,
+so the round trip works end to end. It is an example, not part of the package.
+Its test needs no database and no real data:
 
 ```bash
 python examples/cafa5/test_neo4j_load.py
 ```
-
-## Example: CAFA5
-
-[`examples/cafa5/`](examples/cafa5) loads the CAFA5 protein-function data into
-Neo4j and emits the matching export config, so the round trip works end to end.
-It is the worked example, not part of the package.
-
-## Tests
-
-```bash
-pip install ".[test]"
-pytest                                    # the exporter against a fake session
-python examples/cafa5/test_neo4j_load.py  # the example's own checks
-```
-
-No database and no real data: the exporter's tests answer the queries it
-builds, with keyset-pagination semantics, so a small batch size exercises
-multi-page exports, hubs with more edges than a page, duplicate keys and
-unresolvable endpoints.
 
 ## Related
 
