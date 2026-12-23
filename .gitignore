@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# Snapshots and anything exported from a database.
+export/
+*.parquet
+*.npy
+neo4j_import/
