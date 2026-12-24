@@ -2,6 +2,9 @@
 
 Get a graph out of Neo4j and into a model, reproducibly.
 
+<img src="docs/images/header.svg" alt="neo4j-to-pyg: Neo4j to a schema file to a versioned Parquet snapshot to a PyG HeteroData object, with indices assigned in ascending key order" width="860">
+
+
 | script | does |
 | --- | --- |
 | `neo4j_export.py` | reads labels, relationship types and properties named in a YAML file, and writes a versioned Parquet snapshot |
