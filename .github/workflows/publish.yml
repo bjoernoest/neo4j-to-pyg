@@ -1,0 +1,48 @@
+# Publishes to PyPI with trusted publishing: no API token is stored anywhere.
+# PyPI is told, once, that this workflow in this repository may publish this
+# project; GitHub then mints a short-lived OIDC token for each run.
+#
+# Before the first release, add a pending publisher at
+# https://pypi.org/manage/account/publishing/ with:
+#   project: neo4j2pyg   owner: bjoernoest   repo: neo4j2pyg
+#   workflow: publish.yml   environment: pypi
+#
+# Run it by hand (workflow_dispatch) for a dry run: it builds and checks the
+# distributions without uploading anything.
+name: publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install build twine
+      - run: python -m build
+      # Catches a broken README before PyPI rejects the upload, which it does
+      # after the version number is already burned.
+      - run: twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write          # the only credential this needs
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

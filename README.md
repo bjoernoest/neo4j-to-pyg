@@ -1,11 +1,11 @@
-# neo4j-to-pyg
+# neo4j2pyg
 
 Get a graph out of Neo4j and into a model, reproducibly.
 
 | script | does |
 | --- | --- |
-| `neo4j_export.py` | reads labels, relationship types and properties named in a YAML file, and writes a versioned Parquet snapshot |
-| `pyg_load.py` | turns that snapshot into a PyG `HeteroData`, and maps row indices back to database keys |
+| `neo4j2pyg.export` | reads labels, relationship types and properties named in a YAML file, and writes a versioned Parquet snapshot |
+| `neo4j2pyg.load` | turns that snapshot into a PyG `HeteroData`, and maps row indices back to database keys |
 
 The schema is the only place the graph is described: nothing about it is
 hardcoded. Indices are assigned in ascending key order, so re-running on an
@@ -14,8 +14,8 @@ snapshot something a paper can cite and a rerun can reproduce. The manifest
 records counts, provenance and the config verbatim.
 
 ```bash
-pip install "neo4j-to-pyg @ git+https://github.com/bjoernoest/neo4j-to-pyg"
-pip install "neo4j-to-pyg[pyg] @ git+https://github.com/bjoernoest/neo4j-to-pyg"   # with PyG
+pip install "neo4j2pyg @ git+https://github.com/bjoernoest/neo4j2pyg"
+pip install "neo4j2pyg[pyg] @ git+https://github.com/bjoernoest/neo4j2pyg"   # with PyG
 ```
 
 That installs the `neo4j-export` command and the `neo4j_export` and `pyg_load`
@@ -66,7 +66,7 @@ the same mapping. The export refuses duplicate keys unless `--no-key-check`.
 ## Load
 
 ```python
-from pyg_load import load_hetero, keys_for
+from neo4j2pyg import load_hetero, keys_for
 
 data = load_hetero("export/people_2026_12", mmap=True)   # features stay on disk
 emails = keys_for("export/people_2026_12", "Person")      # index -> key

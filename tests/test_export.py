@@ -1,10 +1,10 @@
-"""neo4j_export.py end to end, without a database.
+"""The exporter end to end, without a database.
 
 FakeSession answers exactly the queries the exporter builds (it calls the same
 query builders to recognise them) with keyset-pagination semantics, so a small
 batch size exercises multi-page exports, a hub with more edges than a page,
 duplicate keys and unresolvable endpoints. The snapshot is then read back with
-pyg_load.
+neo4j2pyg.load.
 """
 from __future__ import annotations
 
@@ -17,8 +17,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-import neo4j_export as ex  # noqa: E402
-import pyg_load  # noqa: E402
+from neo4j2pyg import export as ex  # noqa: E402
+from neo4j2pyg import load as pyg_load  # noqa: E402
 
 CONFIG = """
 snapshot:

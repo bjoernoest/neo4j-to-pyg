@@ -1,6 +1,6 @@
 # Neo4j -> versioned Parquet snapshot -> PyTorch Geometric.
 #
-#   pip install "neo4j-to-pyg[pyg] @ git+https://github.com/bjoernoest/neo4j-to-pyg"
+#   pip install "neo4j2pyg[pyg] @ git+https://github.com/bjoernoest/neo4j2pyg"
 #   neo4j-export --config schema.yaml
 
 [build-system]
@@ -8,19 +8,23 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "neo4j-to-pyg"
+name = "neo4j2pyg"
 version = "0.1.0"
 description = "Export a Neo4j subgraph to a versioned Parquet snapshot and load it into PyTorch Geometric"
 readme = "README.md"
-license = { text = "MIT" }
-requires-python = ">=3.8"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
 authors = [{ name = "Bjoern Oest Hansen" }]
 keywords = ["neo4j", "cypher", "parquet", "pytorch-geometric", "graph",
             "graph-neural-networks", "snapshot", "reproducibility"]
 classifiers = [
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = ["neo4j>=5", "pyyaml", "numpy", "pyarrow"]
@@ -30,15 +34,15 @@ pyg = ["torch", "torch_geometric"]
 test = ["pytest"]
 
 [project.scripts]
-neo4j-export = "neo4j_export:main"
+neo4j-export = "neo4j2pyg.export:main"
 
 [project.urls]
-Source = "https://github.com/bjoernoest/neo4j-to-pyg"
-Issues = "https://github.com/bjoernoest/neo4j-to-pyg/issues"
+Source = "https://github.com/bjoernoest/neo4j2pyg"
+Issues = "https://github.com/bjoernoest/neo4j2pyg/issues"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
-py-modules = ["neo4j_export", "pyg_load"]
+packages = ["neo4j2pyg"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
