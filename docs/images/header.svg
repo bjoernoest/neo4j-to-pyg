@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="470" viewBox="0 0 1240 470" role="img">
 <rect width="1240" height="470" fill="#f6f4ef" />
-<text x="56" y="56" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#6b6f78" font-weight="600" letter-spacing="0.09em">NEO4J-TO-PYG · A GRAPH OUT OF NEO4J AND INTO A MODEL</text>
+<text x="56" y="56" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#6b6f78" font-weight="600" letter-spacing="0.09em">NEO4J2PYG · A GRAPH OUT OF NEO4J AND INTO A MODEL</text>
 <text x="56" y="98" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="29" fill="#12151b" font-weight="700">Re-run it on an unchanged database</text>
 <text x="56" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="29" fill="#2a5fae" font-weight="700">and every index lands where it did before.</text>
 <rect x="56" y="178" width="228" height="190" rx="12" fill="#fffdf8" stroke="#ddd8cc" stroke-width="1" />
