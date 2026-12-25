@@ -7,8 +7,8 @@ Get a graph out of Neo4j and into a model, reproducibly.
 
 | script | does |
 | --- | --- |
-| `neo4j_export.py` | reads labels, relationship types and properties named in a YAML file, and writes a versioned Parquet snapshot |
-| `pyg_load.py` | turns that snapshot into a PyG `HeteroData`, and maps row indices back to database keys |
+| `neo4j_to_pyg.export` | reads labels, relationship types and properties named in a YAML file, and writes a versioned Parquet snapshot |
+| `neo4j_to_pyg.load` | turns that snapshot into a PyG `HeteroData`, and maps row indices back to database keys |
 
 The schema is the only place the graph is described: nothing about it is
 hardcoded. Indices are assigned in ascending key order, so re-running on an
@@ -69,7 +69,7 @@ the same mapping. The export refuses duplicate keys unless `--no-key-check`.
 ## Load
 
 ```python
-from pyg_load import load_hetero, keys_for
+from neo4j_to_pyg import load_hetero, keys_for
 
 data = load_hetero("export/people_2026_12", mmap=True)   # features stay on disk
 emails = keys_for("export/people_2026_12", "Person")      # index -> key
