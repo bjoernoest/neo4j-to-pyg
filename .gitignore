@@ -1,12 +1,12 @@
-__pycache__/
-*.pyc
-.pytest_cache/
-build/
-dist/
-*.egg-info/
 
 # Snapshots and anything exported from a database.
-export/
-*.parquet
+*.egg-info/
 *.npy
+*.parquet
+*.pyc
+.pytest_cache/
+__pycache__/
+build/
+dist/
+export/
 neo4j_import/

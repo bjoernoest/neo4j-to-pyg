@@ -1,6 +1,6 @@
-"""Build a PyG HeteroData from a neo4j_export.py snapshot.
+"""Build a PyG HeteroData from a snapshot written by neo4j_to_pyg.export.
 
-    from pyg_load import load_hetero, keys_for
+    from neo4j_to_pyg import load_hetero, keys_for
 
     data = load_hetero("export/gene_go_2026_12", mmap=True)
     genes = keys_for("export/gene_go_2026_12", "Gene")   # index -> key
